@@ -1,0 +1,208 @@
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.skill-cell {
+  display: flex;
+}
+
+.skill {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  transition: transform 0.45s var(--ease);
+}
+
+.skill:hover {
+  transform: translateY(-4px);
+}
+
+.skill-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.4rem;
+}
+
+.skill-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  color: var(--brand);
+  background: var(--surface-2);
+  background: color-mix(in srgb, var(--brand) 12%, transparent);
+  border: 1px solid var(--line);
+  border-color: color-mix(in srgb, var(--brand) 25%, transparent);
+  transition: transform 0.5s var(--ease);
+}
+
+.skill-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.skill:hover .skill-icon {
+  transform: rotate(-8deg) scale(1.06);
+}
+
+.skill-index {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--text-3);
+}
+
+.skill-name {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.3rem;
+}
+
+.skill-note {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text-2);
+  margin-bottom: 1.4rem;
+}
+
+/* Where it was used, in place of a self-rating */
+.skill-used {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.skill-used-label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.skill-used ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.skill-used li {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  color: var(--text-2);
+  background: color-mix(in srgb, var(--brand) 9%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brand) 22%, transparent);
+}
+
+/* Toolbox */
+.toolbox {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 0.5rem;
+}
+
+.toolbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem;
+}
+
+.toolbox-group + .toolbox-group {
+  border-left: 1px solid var(--line);
+}
+
+.toolbox-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+@media (max-width: 1000px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .toolbox {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .toolbox-group:nth-child(3) {
+    border-left: none;
+  }
+
+  .toolbox-group:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 560px) {
+  .skills-grid {
+    gap: 0.75rem;
+  }
+
+  .skill {
+    padding: 1.15rem;
+  }
+
+  .skill-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .skill-note {
+    display: none;
+  }
+
+  .skill-name {
+    font-size: 1.12rem;
+    margin-bottom: 1rem;
+  }
+
+  /* Small screens: "Kraftflix · AesthatiQ · Brane" as one line of text */
+  .skill-used {
+    gap: 0.35rem;
+    padding-top: 0.8rem;
+  }
+
+  .skill-used ul {
+    display: block;
+  }
+
+  .skill-used li {
+    display: inline;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 0.72rem;
+    line-height: 1.6;
+  }
+
+  /* The dot stays with the word before it, so lines break after "·" */
+  .skill-used li:not(:last-child)::after {
+    content: '\00a0· ';
+    color: var(--text-3);
+  }
+
+  .toolbox {
+    grid-template-columns: 1fr;
+  }
+
+  .toolbox-group + .toolbox-group {
+    border-left: none;
+    border-top: 1px solid var(--line);
+  }
+}

@@ -1,0 +1,224 @@
+.edu-list {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  padding-top: 2.25rem;
+}
+
+.edu-list::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent-line), var(--line-strong) 40%, transparent);
+}
+
+.edu {
+  position: relative;
+  display: flex;
+}
+
+.edu-dot {
+  position: absolute;
+  top: calc(-2.25rem + 1px);
+  left: 1.5rem;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--text-3);
+}
+
+.edu.is-latest .edu-dot {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.edu-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.6rem;
+  transition: transform 0.45s var(--ease);
+}
+
+.edu-card:hover {
+  transform: translateY(-4px);
+}
+
+.edu-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.4rem;
+}
+
+.edu-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+}
+
+.edu-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.edu-period {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-3);
+}
+
+.edu-degree {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  margin-bottom: 0.4rem;
+}
+
+.edu-school {
+  font-size: 0.95rem;
+  color: var(--text-2);
+  margin-bottom: 1.4rem;
+}
+
+.edu-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 1.1rem;
+  border-top: 1px dashed var(--line-strong);
+}
+
+.edu-loc {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  color: var(--text-3);
+}
+
+.edu-loc svg {
+  width: 14px;
+  height: 14px;
+}
+
+.edu-score {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.edu-score small {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--accent-text);
+  margin-right: 0.2rem;
+}
+
+/* A single entry: one wide card, no timeline */
+.edu-list.is-single {
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0;
+}
+
+.edu-list.is-single::before,
+.edu-list.is-single .edu-dot {
+  display: none;
+}
+
+@media (min-width: 901px) {
+  .edu-list.is-single .edu-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      'icon degree period'
+      'icon school foot';
+    align-items: center;
+    column-gap: 1.5rem;
+    row-gap: 0.3rem;
+    padding: 1.8rem 2rem;
+  }
+
+  .edu-list.is-single .edu-top {
+    display: contents;
+  }
+
+  .edu-list.is-single .edu-icon {
+    grid-area: icon;
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+  }
+
+  .edu-list.is-single .edu-icon svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .edu-list.is-single .edu-degree {
+    grid-area: degree;
+    margin: 0;
+    font-size: 1.4rem;
+  }
+
+  .edu-list.is-single .edu-school {
+    grid-area: school;
+    margin: 0;
+  }
+
+  .edu-list.is-single .edu-period {
+    grid-area: period;
+    justify-self: end;
+  }
+
+  .edu-list.is-single .edu-foot {
+    grid-area: foot;
+    justify-content: flex-end;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .edu-list {
+    grid-template-columns: 1fr;
+    padding-top: 0;
+    padding-left: 2rem;
+  }
+
+  .edu-list::before {
+    top: 0;
+    bottom: 0;
+    left: 5px;
+    right: auto;
+    width: 1px;
+    height: auto;
+    background: linear-gradient(180deg, var(--accent-line), var(--line-strong) 40%, transparent);
+  }
+
+  .edu-dot {
+    top: 1.9rem;
+    left: calc(-2rem);
+  }
+}
