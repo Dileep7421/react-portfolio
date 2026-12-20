@@ -14,6 +14,7 @@ import {
   SiKeycloak,
   SiNodedotjs,
   SiOpenai,
+  SiMongodb,
   SiPosthog,
   SiPostgresql,
   SiPython,
@@ -40,7 +41,7 @@ import {
   LuUserCog,
 } from 'react-icons/lu';
 
-import resume from '../assets/AmpoluDileepKumar_Software_Engineer_Resume.pdf';
+import resume from '../assets/AmpoluDileepKumar_Resume.pdf';
 import profileImage from '../assets/profile.jpeg';
 import { formatPeriod, yearsWorked } from './dates';
 
@@ -59,7 +60,7 @@ export const profile = {
   firstName: 'Dileep',
   fullName: 'Ampolu Dileep Kumar',
   initials: 'AD',
-  title: 'Full-Stack Engineer',
+  title: 'Forward Deployed AI Engineer',
   company: 'Dimensionleap Technologies',
   location: 'India',
   yearsExperience: YEARS,
@@ -67,16 +68,17 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/ampolu-dileep-kumar-a80381191/',
   github: 'https://github.com/Dileep7421',
   resume,
-  resumeFileName: 'AmpoluDileepKumar_Software_Engineer_Resume.pdf',
+  resumeFileName: 'AmpoluDileepKumar_Resume.pdf',
   image: profileImage,
   available: true,
   roles: [
+    'Forward Deployed AI Engineer',
     'Full-Stack Engineer',
     'Java & Spring Boot Developer',
     'Angular Developer',
     'AI Platform Engineer',
   ],
-  intro: `Full-stack engineer with ${YEARS} years of experience across Java, Spring Boot, Angular and Python. I build AI-powered products, single sign-on, and credit and payment systems that are fast, secure and genuinely pleasant to use.`,
+  intro: `I build AI-powered products, single sign-on, and credit and payment systems that are fast, secure and pleasant to use, drawing on ${YEARS} years of full-stack work across Java, Spring Boot, Angular and Python.`,
 };
 
 /**
@@ -108,8 +110,8 @@ export const navLinks = [
 
 export const about = {
   paragraphs: [
-    'I’m a full-stack engineer who builds reliable, user-friendly products end to end — Angular front ends, Java and Spring Boot microservices, and Python AI services. Right now I’m building Kraftflix, an AI platform for film and advertising creators, where I own single sign-on, access control, credits, payments and AI model management.',
-    'I’ve shipped production-grade front-end applications and robust backend services — prioritising maintainable code, automated testing and on-time delivery. I work well independently and thrive as part of a team.',
+    'I’m a Forward Deployed AI Engineer at Dimensionleap, building reliable, user-friendly products end to end — Angular front ends, Java and Spring Boot microservices, and Python AI services. Right now I’m building Kraftflix, an AI platform for film and advertising creators, where I own single sign-on, access control, credits, payments and AI model management.',
+    'I’ve shipped production front ends and backend services with a focus on maintainable code, automated testing and on-time delivery, working directly with product teams and clients to turn requirements into working software.',
   ],
   focus: ['Java & Spring Boot', 'Angular', 'Python AI services', 'SSO & Access Control', 'Payments & Billing', 'Microservices'],
   stats: [
@@ -118,7 +120,7 @@ export const about = {
     { value: 5, label: 'AI providers integrated' },
   ],
   current: {
-    role: 'Full-Stack Engineer',
+    role: 'Forward Deployed AI Engineer',
     company: 'Dimensionleap Technologies',
     description:
       'Building Kraftflix, an AI platform for film and advertising creators, across Angular, Spring Boot microservices and Python AI services.',
@@ -217,7 +219,7 @@ export const skills = [
 export const toolbox = [
   {
     category: 'Backend',
-    items: ['Java 21', 'Spring Boot 3', 'Spring Security', 'Spring Cloud Gateway', 'Python / FastAPI', 'REST APIs', 'Microservices', 'PostgreSQL', 'Flyway', 'WebSockets', 'Node.js'],
+    items: ['Java 21', 'Spring Boot 3', 'Spring Security', 'Spring Cloud Gateway', 'Python / FastAPI', 'REST APIs', 'Microservices', 'PostgreSQL', 'MongoDB', 'Flyway', 'WebSockets', 'Node.js'],
   },
   {
     category: 'Frontend',
@@ -241,6 +243,7 @@ export const marquee = [
   { name: 'FastAPI', icon: SiFastapi },
   { name: 'TypeScript', icon: SiTypescript },
   { name: 'PostgreSQL', icon: SiPostgresql },
+  { name: 'MongoDB', icon: SiMongodb },
   { name: 'Keycloak', icon: SiKeycloak },
   { name: 'Docker', icon: SiDocker },
   { name: 'OpenAI', icon: SiOpenai },
@@ -261,12 +264,12 @@ export const experience = [
   {
     company: 'Dimensionleap Technologies Pvt Ltd',
     shortCompany: 'Dimensionleap',
-    role: 'Full-Stack Engineer',
+    role: 'Forward Deployed AI Engineer',
     period: formatPeriod(JOBS.dimensionleap),
     current: !JOBS.dimensionleap.end,
     location: 'Hyderabad, India',
     summary:
-      'Full-stack engineer on Kraftflix, Dimensionleap’s AI platform for film and advertising creators. I work across Angular front ends, Java / Spring Boot microservices and Python AI services, and own the platform-wide features every app depends on: single sign-on, role-based access, credits and billing, payments, AI model management and product analytics.',
+      'I build Kraftflix, Dimensionleap’s AI platform for film and advertising creators, across Angular front ends, Java / Spring Boot microservices and Python AI services. I own the platform-wide features every app depends on: single sign-on, role-based access, credits and billing, payments, AI model management and product analytics.',
     metrics: {
       caption: 'May – Dec 2026',
       items: [
@@ -286,9 +289,9 @@ export const experience = [
       'Integrated PostHog analytics across all three apps and built 8 product-usage dashboards.',
       'Built email verification with one-time passwords, a password-reset flow, and a scheduled job (ShedLock) that emails alerts when an AI provider account runs low on credit.',
       'Reviewed and merged teammates’ pull requests, wrote Flyway migrations, and fixed production issues across local, UAT and production environments.',
-      'Also at Dimensionleap: built pharmacy, inventory and payment workflows for AesthatiQ, a healthcare platform, with Razorpay, PayU, Agora video consultations and WebSockets.',
+      'Also at Dimensionleap: built pharmacy, inventory and payment workflows for AesthatiQ, a healthcare platform, with PayU payments, Agora video consultations, WebSockets, PostgreSQL and MongoDB.',
     ],
-    tech: ['Angular', 'TypeScript', 'Java 21', 'Spring Boot', 'Spring Cloud Gateway', 'Python', 'FastAPI', 'PostgreSQL', 'Flyway', 'Keycloak', 'Razorpay', 'AWS Bedrock', 'PostHog', 'Docker'],
+    tech: ['Angular', 'TypeScript', 'Java 21', 'Spring Boot', 'Spring Cloud Gateway', 'Python', 'FastAPI', 'PostgreSQL', 'MongoDB', 'Flyway', 'Keycloak', 'Razorpay', 'AWS Bedrock', 'PostHog', 'Docker'],
   },
   {
     company: 'Brane Enterprise Pvt Ltd',
@@ -298,16 +301,16 @@ export const experience = [
     current: !JOBS.brane.end,
     location: 'Hyderabad, India',
     summary:
-      'Involved across the full software development lifecycle — from gathering client requirements through design, development, integration, testing and deployment — while working in Agile teams that consistently delivered.',
+      'Worked across the full software development lifecycle, from client requirements and design through development, integration, testing and deployment, in Agile teams.',
     highlights: [
-      'Developed user-friendly, responsive and visually appealing UI components using modern web technologies.',
-      'Led the development of multiple single-page applications, ensuring a seamless user experience and efficient performance.',
-      'Integrated complex APIs and ensured smooth data flow between front end and back end using Angular and Spring Boot.',
-      'Improved application performance by 30% through code optimisation and refactoring.',
-      'Contributed to the design and implementation of the application architecture, enhancing maintainability and scalability.',
-      'Collaborated closely with design and backend teams to deliver fully functional, user-centric applications.',
-      'Managed project repositories with Git, streamlining the team’s development process.',
-      'Participated in code reviews, giving constructive feedback and upholding code quality and best practices.',
+      'Led development of multiple single-page applications, owning their user experience and performance.',
+      'Improved application performance by 30% through optimisation and refactoring.',
+      'Integrated complex REST APIs between Angular front ends and Spring Boot back ends.',
+      'Contributed to the application architecture, improving maintainability and scalability.',
+      'Built responsive, user-friendly UI components across these applications.',
+      'Worked closely with design and backend teams to deliver complete, user-centred features.',
+      'Managed project repositories in Git and streamlined the team’s workflow.',
+      'Reviewed code and gave constructive feedback to uphold quality standards.',
     ],
     tech: ['Angular', 'TypeScript', 'JavaScript', 'RxJS', 'HTML', 'CSS', 'Java', 'REST APIs', 'Git'],
   },
@@ -384,13 +387,49 @@ export const projects = [
     metric: 'Payments · Video consults · Real-time',
     summary:
       'A comprehensive healthcare and clinic management platform that streamlines patient care, pharmacy operations, treatment planning, appointment scheduling and online consultations.',
+    highlights: [
+      'Pharmacy cart and inventory, with stock allocated by batch expiry',
+      'Appointment, treatment and pharmacy bookings paid through PayU; a paid appointment continues to an Agora video consultation',
+      'PostgreSQL for structured data, MongoDB for unstructured data, and real-time updates over WebSockets',
+    ],
+    stats: [
+      { value: '3', label: 'Booking types paid through PayU' },
+      { value: 'Live', label: 'Video consults after payment' },
+      { value: 'FEFO', label: 'Expiry-first stock allocation' },
+    ],
+    // Simplified system diagram, top to bottom (node options are listed in components/SystemDiagram.js)
+    system: {
+      layers: [
+        ['Patients', 'Doctors', 'Clinics'],
+        [
+          { label: 'PostgreSQL', sub: 'structured data', side: true },
+          { label: 'Spring Boot APIs', sub: 'Java · REST · WebSocket', primary: true, weight: 1.4 },
+          { label: 'MongoDB', sub: 'unstructured data', side: true },
+        ],
+        [
+          { label: 'Appointments', sub: 'booking', to: ['PayU'] },
+          { label: 'Treatments', sub: 'booking', to: ['PayU'] },
+          { label: 'Pharmacy', sub: 'booking', to: ['PayU'] },
+        ],
+        [{ label: 'PayU', sub: 'payment gateway' }],
+        [{ label: 'Agora', sub: 'video consultation', align: 'Appointments', note: 'after payment · appointments only' }],
+      ],
+      routes: [
+        ['Patients', 'Spring Boot APIs', 'Appointments', 'PayU', 'Agora'],
+        ['Patients', 'Spring Boot APIs', 'Treatments', 'PayU'],
+        ['Patients', 'Spring Boot APIs', 'Pharmacy', 'PayU'],
+      ],
+      description:
+        'Patients, doctors and clinics use the Java Spring Boot REST and WebSocket APIs, which keep structured data in PostgreSQL and unstructured data in MongoDB. Appointment, treatment and pharmacy bookings are paid through PayU. Only a paid appointment continues to an Agora video consultation.',
+    },
     details: [
       'Designed and developed pharmacy cart management and inventory workflows.',
       'Implemented intelligent batch allocation based on product expiry and stock availability.',
       'Developed APIs for patient management, clinic operations and treatment plans.',
-      'Built payment integrations using Razorpay and PayU.',
+      'Built the PayU payment integration for appointment, treatment and pharmacy bookings.',
       'Implemented real-time communication using WebSockets.',
-      'Integrated Agora Video SDK for secure doctor–patient consultations.',
+      'Integrated Agora Video SDK for secure doctor–patient video consultations, which open once an appointment is paid.',
+      'Stored structured data in PostgreSQL and unstructured data in MongoDB.',
       'Developed patient vitals capture and booking workflow enhancements.',
       'Handled complex business validations and cross-module integrations.',
     ],
@@ -400,7 +439,7 @@ export const projects = [
       'Strengthened payment reliability and delivered seamless patient management.',
       'Enhanced the overall experience for both patients and doctors.',
     ],
-    tech: ['Java', 'Spring Boot', 'PostgreSQL', 'WebSockets', 'Razorpay', 'PayU', 'Agora SDK', 'REST APIs', 'Git'],
+    tech: ['Java', 'Spring Boot', 'PostgreSQL', 'MongoDB', 'PayU', 'Agora SDK', 'WebSockets', 'REST APIs', 'Git'],
   },
   {
     name: 'Snowbeadz Admin',
@@ -411,6 +450,22 @@ export const projects = [
     metric: '+35% admin workflow speed',
     summary:
       'A feature-rich Angular admin panel for managing products, categories, users and orders on an online dress-shopping platform.',
+    highlights: [
+      'Full CRUD for dresses, categories, users and orders, built on reusable reactive forms',
+      'Responsive admin UI with Angular Material and custom SCSS',
+      'Lazy loading, trackBy and OnPush change detection for speed at scale',
+    ],
+    stats: [
+      { value: '4', label: 'Admin modules with full CRUD' },
+      { value: 'OnPush', label: 'Change detection for speed' },
+      { value: 'Shipped', label: 'Launched to production on time' },
+    ],
+    system: [
+      ['Store admins'],
+      [{ label: 'Angular admin panel', sub: 'Reactive Forms · Material', primary: true }],
+      ['Dresses', 'Categories', 'Users', 'Orders'],
+      [{ label: 'REST APIs', sub: 'RxJS services · Node.js' }],
+    ],
     details: [
       'Designed and built an admin interface in Angular, tailored for effective content and user management.',
       'Implemented full CRUD for dresses, categories, users and orders via dynamic, reusable forms.',
@@ -436,6 +491,29 @@ export const projects = [
     metric: '+20% user engagement',
     summary:
       'An advanced, highly customisable dashboard with drag-and-drop widgets, theming and rich data visualisation that lifted engagement and performance.',
+    highlights: [
+      'Drag-and-drop widgets, theme customisation and per-user data filters',
+      'Six-plus interactive chart types built with FusionCharts',
+      'Performance work that cut load times',
+    ],
+    stats: [
+      { value: '6+', label: 'Chart types' },
+      { value: '3', label: 'Ways to personalise' },
+      { value: '10', label: 'Months, Agile delivery' },
+    ],
+    system: [
+      ['Users'],
+      [{ label: 'Dashboard builder', sub: 'Angular', primary: true }],
+      [
+        { label: 'Widgets', sub: 'drag & drop' },
+        { label: 'Themes', sub: 'customisable' },
+        { label: 'Filters', sub: 'per user' },
+      ],
+      [
+        { label: 'FusionCharts', sub: '6+ chart types' },
+        { label: 'REST APIs', sub: 'Node.js' },
+      ],
+    ],
     details: [
       'Led the design and implementation of a new dashboard built on user-centred design principles.',
       'Incorporated advanced, interactive data visualisation that users can customise.',
@@ -460,6 +538,25 @@ export const projects = [
     metric: '+40% customisation flexibility',
     summary:
       'A low-code / no-code IoT dashboard management system enabling efficient, real-time monitoring without heavy engineering effort.',
+    highlights: [
+      'Drag-and-drop builder for monitoring dashboards, with no code needed',
+      'Pre-built templates, modular components and workflow automation',
+      'REST APIs in Java, hardened through testing and 50+ resolved issues',
+    ],
+    stats: [
+      { value: 'No-code', label: 'Dashboard builder' },
+      { value: '50+', label: 'Issues resolved' },
+      { value: 'REST', label: 'APIs built in Java' },
+    ],
+    system: [
+      ['Users'],
+      [{ label: 'No-code builder', sub: 'Angular · drag & drop', primary: true }],
+      ['Templates', { label: 'Components', sub: 'modular' }, { label: 'Automations', sub: 'workflows' }],
+      [
+        { label: 'REST APIs', sub: 'Java' },
+        { label: 'Device data', sub: 'real-time' },
+      ],
+    ],
     details: [
       'Built a drag-and-drop interface so users can create monitoring dashboards without code.',
       'Integrated pre-built templates and modular components for quick setup.',
@@ -485,6 +582,23 @@ export const projects = [
     metric: '200+ concurrent users · 99% uptime',
     summary:
       'Web application for Thrusang ’22 & ’23 — a large-scale fest with live performances, exhibitions, workshops and interactive events.',
+    highlights: [
+      'Responsive website with real-time event updates',
+      'Django backend for registrations, event data and feedback',
+      'Kept running through the fest for 200+ concurrent users',
+    ],
+    stats: [
+      { value: '200+', label: 'Concurrent users' },
+      { value: '99%', label: 'Uptime during the fest' },
+      { value: '2', label: 'Editions: ’22 and ’23' },
+    ],
+    system: [
+      ['Participants', 'Visitors'],
+      [{ label: 'Fest website', sub: 'HTML · CSS · JavaScript', primary: true }],
+      [{ label: 'Django backend', sub: 'Python' }],
+      ['Registrations', 'Event updates', 'Feedback'],
+      ['PostgreSQL'],
+    ],
     details: [
       'Created and maintained the website for Thrusang ’22, a national-level technical fest.',
       'Engineered a responsive site with HTML, CSS, JavaScript and Django for real-time event updates.',
@@ -508,6 +622,22 @@ export const projects = [
     metric: '+30% user engagement',
     summary:
       'A full-featured Angular storefront where users browse 1,000+ products, manage a cart and check out securely.',
+    highlights: [
+      'Product search, filtering and sorting across 1,000+ products',
+      'Cart and secure checkout with payment gateway integration',
+      'Lazy loading and code splitting for faster page loads',
+    ],
+    stats: [
+      { value: '1,000+', label: 'Products' },
+      { value: '15+', label: 'Categories and pages' },
+      { value: 'Secure', label: 'Payment checkout' },
+    ],
+    system: [
+      ['Shoppers'],
+      [{ label: 'Angular storefront', sub: 'lazy-loaded routes', primary: true }],
+      ['Search & filters', 'Cart', 'Checkout'],
+      [{ label: 'Product APIs', sub: 'Node.js' }, 'Payment gateway', 'PostgreSQL'],
+    ],
     details: [
       'Designed a responsive, interactive UI across 15+ product categories and pages.',
       'Implemented a secure, efficient checkout with payment gateway integration.',

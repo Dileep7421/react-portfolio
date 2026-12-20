@@ -96,11 +96,11 @@ export default function Contact() {
               <span className="eyebrow-index">06</span> Contact
             </span>
             <h2 className="contact-title" id="contact-title">
-              Let’s build something <em>remarkable</em> together.
+              Let’s <em>work</em> together.
             </h2>
             <p className="contact-lede">
-              Have a project in mind, an opportunity, or just want to say hello? My inbox is always open — I’ll get
-              back to you as soon as I can.
+              I’m open to new roles and project work. Send a message or email me directly, and I’ll get back to you as
+              soon as I can.
             </p>
 
             <div className="contact-email">

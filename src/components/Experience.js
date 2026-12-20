@@ -91,7 +91,7 @@ export default function Experience() {
           id="experience-title"
           title={
             <>
-              Where I’ve been <em>building</em>.
+              Professional <em>experience</em>.
             </>
           }
           lede="Shipping AI, healthcare and enterprise web platforms — owning features end to end, from database and API design to polished UI."

@@ -13,10 +13,10 @@ export default function Stack() {
           id="stack-title"
           title={
             <>
-              Tools I use to <em>ship</em> great software.
+              The stack behind my <em>production</em> work.
             </>
           }
-          lede="The core stack I build with every day, and where I've used each piece in production. The full toolbox is underneath."
+          lede="The core stack I build with every day, and where I’ve used each piece in production. The full toolbox is underneath."
         />
 
         <ul className="skills-grid">

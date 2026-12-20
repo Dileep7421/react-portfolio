@@ -4,16 +4,18 @@ import { LuArrowLeft, LuArrowRight, LuArrowUpRight, LuCircleCheck, LuStar, LuX, 
 import { profile, projects } from '../data/portfolio';
 import ArchitectureDiagram, { FLOWS, flowHandlers } from './ArchitectureDiagram';
 import SectionHeading from './SectionHeading';
+import SystemDiagram from './SystemDiagram';
 import './Projects.css';
 
 const pad = (n) => String(n).padStart(2, '0');
 
-/** Cards flow in rows of three; a short last row is widened so it fills the line. */
-function spanFor(j, total) {
-  const remainder = total % 3;
-  if (remainder && j >= total - remainder) return remainder === 2 ? 'span-3' : 'span-6';
-  return 'span-2';
-}
+const slugify = (name) =>
+  name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+const TECH_SHOWN = 5;
 
 const featuredIndex = projects.findIndex((p) => p.featured);
 const featured = projects[featuredIndex];
@@ -113,6 +115,104 @@ function FeaturedProject({ project, index, onOpen }) {
               </span>
             </div>
             <ArchitectureDiagram active={active} pinned={pinned} onHover={setHovered} onPin={setPinned} />
+          </figure>
+        </div>
+      )}
+    </article>
+  );
+}
+
+/** A case-study card: the story on one side, an animated system map on the other. Alternate cards swap sides. */
+function CaseStudy({ project, index, flipped, onOpen }) {
+  const Icon = project.icon;
+  const slug = slugify(project.name);
+  const titleId = `case-${slug}-title`;
+  const extraTech = project.tech.length - TECH_SHOWN;
+
+  return (
+    <article
+      className={`card spotlight case reveal ${flipped ? 'is-flipped' : ''}`}
+      style={{ '--tint': project.color }}
+      aria-labelledby={titleId}
+    >
+      <div className="case-copy">
+        <div className="case-top">
+          <span className="case-index">{pad(index + 1)}</span>
+          <span className="case-rule" aria-hidden="true" />
+          <span className="case-cat">{project.category}</span>
+        </div>
+
+        <div className="case-head">
+          <span className="case-icon" aria-hidden="true">
+            <Icon />
+          </span>
+          <div>
+            <h3 id={titleId} className="case-name">
+              {project.name}
+            </h3>
+            <p className="case-tagline">{project.tagline}</p>
+          </div>
+        </div>
+
+        <p className="case-summary">{project.summary}</p>
+
+        {project.highlights && (
+          <ul className="case-highlights">
+            {project.highlights.map((h) => (
+              <li key={h}>
+                <LuCircleCheck aria-hidden="true" />
+                <span>{h}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {project.stats && (
+          <dl className="case-stats">
+            {project.stats.map((s) => (
+              <div key={s.label}>
+                <dt>{s.label}</dt>
+                <dd>{s.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+
+        <ul className="case-tech" aria-label="Key technologies">
+          {project.tech.slice(0, TECH_SHOWN).map((t) => (
+            <li key={t} className="pill pill-mono">
+              {t}
+            </li>
+          ))}
+          {extraTech > 0 && (
+            <li className="pill pill-mono case-more" aria-label={`and ${extraTech} more`}>
+              +{extraTech}
+            </li>
+          )}
+        </ul>
+
+        <div className="case-actions">
+          <button type="button" className="btn btn-ghost" onClick={(e) => onOpen(index, e)} aria-haspopup="dialog">
+            Read the {project.name} case study <LuArrowUpRight aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+
+      {project.system && (
+        <div className="case-visual">
+          <figure className="featured-window case-window">
+            <div className="featured-window-bar" aria-hidden="true">
+              <span className="featured-dots">
+                <i />
+                <i />
+                <i />
+              </span>
+              <span className="featured-path">{slug} / system-overview</span>
+              <span className="case-flow-tag">
+                <i /> <span>request flow</span>
+              </span>
+            </div>
+            <SystemDiagram id={slug} name={project.name} system={project.system} />
           </figure>
         </div>
       )}
@@ -329,73 +429,24 @@ export default function Projects() {
               Selected work &amp; <em>case studies</em>.
             </>
           }
-          lede="A mix of production platforms, freelance builds and full-stack experiments. Open any project for the full story — what I built and the impact it had."
+          lede="Production platforms, freelance builds and full-stack projects, each mapped as a working system. Open any case study for the full story: what I built and the impact it had."
         />
 
         {featured && <FeaturedProject project={featured} index={featuredIndex} onOpen={open} />}
 
         {featured && (
           <div className="projects-subhead reveal">
-            <span className="card-label">More projects</span>
+            <span className="card-label">More case studies</span>
             <span className="projects-subhead-line" aria-hidden="true" />
-            <span className="projects-subhead-count">{pad(others.length)} builds</span>
+            <span className="projects-subhead-count">{pad(others.length)} projects</span>
           </div>
         )}
 
-        <ul className="projects-grid">
-          {others.map(({ p, i }, j) => {
-            const Icon = p.icon;
-            return (
-              <li
-                key={p.name}
-                className={`project-cell reveal ${spanFor(j, others.length)}`}
-                style={{ '--tint': p.color, '--delay': `${(j % 3) * 80}ms` }}
-              >
-                <article className="card spotlight project">
-                  <div className="project-visual" aria-hidden="true">
-                    <div className="project-visual-grid" />
-                    <span className="project-icon">
-                      <Icon />
-                    </span>
-                    <span className="project-metric">
-                      <LuZap /> {p.metric}
-                    </span>
-                  </div>
-
-                  <div className="project-body">
-                    <div className="project-meta">
-                      <span className="project-index">{pad(i + 1)}</span>
-                      <span className="project-cat">{p.category}</span>
-                    </div>
-                    <h3 className="project-name">{p.name}</h3>
-                    <p className="project-tagline">{p.tagline}</p>
-                    <p className="project-summary">{p.summary}</p>
-
-                    <div className="project-foot">
-                      <ul className="project-tech" aria-label="Key technologies">
-                        {p.tech.slice(0, 3).map((t) => (
-                          <li key={t} className="pill pill-mono">
-                            {t}
-                          </li>
-                        ))}
-                        {p.tech.length > 3 && <li className="pill pill-mono project-more">+{p.tech.length - 3}</li>}
-                      </ul>
-                      <button
-                        type="button"
-                        className="project-open"
-                        onClick={(e) => open(i, e)}
-                        aria-haspopup="dialog"
-                        aria-label={`Open case study: ${p.name}`}
-                      >
-                        <LuArrowUpRight />
-                      </button>
-                    </div>
-                  </div>
-                </article>
-              </li>
-            );
-          })}
-        </ul>
+        <div className="cases">
+          {others.map(({ p, i }, j) => (
+            <CaseStudy key={p.name} project={p} index={i} flipped={j % 2 === 1} onOpen={open} />
+          ))}
+        </div>
       </div>
 
       {selected !== null && <ProjectDrawer index={selected} onNavigate={navigate} onClose={close} />}

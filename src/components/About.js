@@ -30,7 +30,7 @@ export default function About() {
           id="about-title"
           title={
             <>
-              A developer who cares about the <em>details</em>.
+              Engineering AI products <em>end to end</em>.
             </>
           }
         />

@@ -5,6 +5,20 @@ const prefersReducedMotion = () =>
   typeof window.matchMedia === 'function' &&
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/** True while the visitor asks for reduced motion; follows changes to the setting. */
+export function usePrefersReducedMotion() {
+  const [reduced, setReduced] = useState(prefersReducedMotion);
+  useEffect(() => {
+    if (typeof window.matchMedia !== 'function') return undefined;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setReduced(mq.matches);
+    update();
+    mq.addEventListener?.('change', update);
+    return () => mq.removeEventListener?.('change', update);
+  }, []);
+  return reduced;
+}
+
 /** Dark / light theme, persisted to localStorage. The initial value is set in public/index.html to avoid a flash. */
 export function useTheme() {
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'dark');

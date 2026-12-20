@@ -14,7 +14,7 @@ export default function Education() {
           id="education-title"
           title={
             <>
-              The academic <em>foundation</em>.
+              Academic <em>background</em>.
             </>
           }
         />

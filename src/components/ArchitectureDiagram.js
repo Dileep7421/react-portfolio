@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
+import { usePrefersReducedMotion } from '../hooks';
 
 /*
  * Simplified Kraftflix system overview on a 3-column grid (x 10–101 · 113–307 · 319–410).
@@ -121,19 +122,6 @@ const gradientId = (flows) => `arch-grad-${flows.join('-')}`;
 const SHARED = [...new Set(NODES.filter((n) => n.flows?.length > 1).map((n) => n.flows.join('|')))].map((k) =>
   k.split('|')
 );
-
-function usePrefersReducedMotion() {
-  const [reduced, setReduced] = useState(false);
-  useEffect(() => {
-    if (typeof window.matchMedia !== 'function') return undefined;
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const update = () => setReduced(mq.matches);
-    update();
-    mq.addEventListener?.('change', update);
-    return () => mq.removeEventListener?.('change', update);
-  }, []);
-  return reduced;
-}
 
 /**
  * The travelling dots for one product. A plain flow loops along its route.

@@ -12,13 +12,15 @@ test('renders the hero with name and resume download', () => {
 
 test('renders every job and project from the data file', () => {
   render(<App />);
-  experience.forEach((job) => expect(screen.getByText(job.role)).toBeInTheDocument());
+  const timeline = within(document.getElementById('experience'));
+  experience.forEach((job) => expect(timeline.getByText(job.role)).toBeInTheDocument());
   projects.forEach((p) => expect(screen.getByRole('heading', { name: p.name })).toBeInTheDocument());
 });
 
 test('opens a project case study in a dialog', async () => {
   render(<App />);
-  fireEvent.click(screen.getByRole('button', { name: `Open case study: ${projects[1].name}` }));
+  expect(screen.getByRole('img', { name: `${projects[1].name} system overview` })).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: `Read the ${projects[1].name} case study` }));
   const dialog = await screen.findByRole('dialog');
   expect(within(dialog).getByRole('heading', { name: projects[1].name })).toBeInTheDocument();
   expect(within(dialog).getByText(projects[1].details[0])).toBeInTheDocument();

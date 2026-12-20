@@ -51,14 +51,11 @@ export default function Hero() {
             )}
 
             <p className="hero-kicker intro" style={{ '--delay': '80ms' }}>
-              Hi, I’m <strong>{profile.fullName}</strong>{' '}
-              <span className="wave" aria-hidden="true">
-                👋
-              </span>
+              Hi, I’m <strong>{profile.fullName}</strong>
             </p>
 
             <h1 className="hero-title intro" style={{ '--delay': '140ms' }}>
-              Crafting <em>reliable</em> software,{' '}
+              Building <em>reliable</em> AI products,{' '}
               <span className="hero-title-muted">from backend to pixel.</span>
             </h1>
 
@@ -132,20 +129,11 @@ export default function Hero() {
                   <LuBriefcase />
                 </span>
                 <span className="chip-role-text">
-                  <small>Currently</small>
-                  <b>
-                    {profile.title} @ {profile.company.split(' ')[0]}
-                  </b>
+                  <small>Currently at {profile.company.split(' ')[0]}</small>
+                  <b>{profile.title}</b>
                 </span>
               </div>
 
-              <div className="float-chip chip-code" aria-hidden="true">
-                <span className="code-tag">&lt;</span>
-                Java
-                <span className="code-dot">·</span>
-                Angular
-                <span className="code-tag">/&gt;</span>
-              </div>
             </div>
           </div>
         </div>

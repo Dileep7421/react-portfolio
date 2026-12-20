@@ -75,8 +75,48 @@
   --radius: 18px;
   --radius-lg: 26px;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --container: 1180px;
-  --nav-h: 72px;
+  --container: 73.75rem; /* 1180px at the default text size */
+  --nav-h: 4.5rem;
+}
+
+/*
+ * Large screens: scale the whole layout (text, spacing and page width) in steps,
+ * instead of leaving wide empty margins either side. Sizes are in rem, so they follow.
+ */
+@media (min-width: 1600px) {
+  html {
+    font-size: 106.25%;
+  }
+  :root {
+    --container: 78rem;
+  }
+}
+
+@media (min-width: 1920px) {
+  html {
+    font-size: 112.5%;
+  }
+  :root {
+    --container: 82rem;
+  }
+}
+
+@media (min-width: 2200px) {
+  html {
+    font-size: 125%;
+  }
+  :root {
+    --container: 84rem;
+  }
+}
+
+@media (min-width: 2500px) {
+  html {
+    font-size: 131.25%;
+  }
+  :root {
+    --container: 86rem;
+  }
 }
 
 /* ------------------------------- Reset/base ------------------------------- */
@@ -96,7 +136,7 @@ html {
 
 body {
   font-family: var(--font-body);
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.6;
   color: var(--text);
   background: var(--bg);
@@ -188,13 +228,60 @@ ul {
   border-top: 1px solid var(--line);
 }
 
+/*
+ * Section backdrop: a faint grid and one soft glow at a top corner, swapping sides (and colour)
+ * from one section to the next. It is static, so the hero stays the only moving background.
+ * Sections are counted from the hero, which is the first <section> in <main>.
+ */
+.section {
+  isolation: isolate;
+  --glow-x: 100%;
+  --section-glow: var(--glow-accent);
+  --section-glow-strength: 0.7;
+}
+
+.section:nth-of-type(even) {
+  --glow-x: 0%;
+  --section-glow: var(--glow-violet);
+}
+
+[data-theme='light'] .section {
+  --section-glow-strength: 0.5;
+}
+
+.section::before,
+.section::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Grid on the same 64px rhythm as the hero, visible only around the glow */
+.section::before {
+  inset: 0;
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: calc(50% - 32px) 0;
+  -webkit-mask-image: radial-gradient(ellipse 50% 34rem at var(--glow-x) 12rem, #000 10%, transparent 75%);
+  mask-image: radial-gradient(ellipse 50% 34rem at var(--glow-x) 12rem, #000 10%, transparent 75%);
+}
+
+/* The glow sits fully inside its section, so there is no hard edge at the dividing line */
+.section::after {
+  inset: 0;
+  background: radial-gradient(ellipse 42% 22rem at var(--glow-x) 16rem, var(--section-glow), transparent 72%);
+  opacity: var(--section-glow-strength);
+}
+
 /* ---------------------------- Section headings ---------------------------- */
 
 .section-head {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  max-width: 720px;
+  max-width: 45rem;
   margin-bottom: clamp(2.5rem, 5vw, 4rem);
 }
 
@@ -243,7 +330,7 @@ ul {
 .section-lede {
   font-size: 1.075rem;
   color: var(--text-2);
-  max-width: 580px;
+  max-width: 36.25rem;
 }
 
 /* --------------------------------- Buttons -------------------------------- */
@@ -254,7 +341,7 @@ ul {
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-  height: 50px;
+  height: 3.125rem;
   padding: 0 1.5rem;
   border-radius: 999px;
   font-size: 0.95rem;
