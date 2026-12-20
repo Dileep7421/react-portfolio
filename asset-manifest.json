@@ -1,17 +1,17 @@
 {
   "files": {
-    "main.css": "/react-portfolio/static/css/main.84642fd7.css",
-    "main.js": "/react-portfolio/static/js/main.2f1ffc96.js",
+    "main.css": "/react-portfolio/static/css/main.a1c4b530.css",
+    "main.js": "/react-portfolio/static/js/main.5df36a4a.js",
     "static/js/919.c8322f28.chunk.js": "/react-portfolio/static/js/919.c8322f28.chunk.js",
-    "static/media/AmpoluDileepKumar_Software_Engineer_Resume.pdf": "/react-portfolio/static/media/AmpoluDileepKumar_Software_Engineer_Resume.a55bd2edd5e1bccbd3d7.pdf",
     "static/media/profile.jpeg": "/react-portfolio/static/media/profile.8f490c970ced145172f7.jpeg",
+    "static/media/AmpoluDileepKumar_Resume.pdf": "/react-portfolio/static/media/AmpoluDileepKumar_Resume.891f440221a3a67e2cfa.pdf",
     "index.html": "/react-portfolio/index.html",
-    "main.84642fd7.css.map": "/react-portfolio/static/css/main.84642fd7.css.map",
-    "main.2f1ffc96.js.map": "/react-portfolio/static/js/main.2f1ffc96.js.map",
+    "main.a1c4b530.css.map": "/react-portfolio/static/css/main.a1c4b530.css.map",
+    "main.5df36a4a.js.map": "/react-portfolio/static/js/main.5df36a4a.js.map",
     "919.c8322f28.chunk.js.map": "/react-portfolio/static/js/919.c8322f28.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.84642fd7.css",
-    "static/js/main.2f1ffc96.js"
+    "static/css/main.a1c4b530.css",
+    "static/js/main.5df36a4a.js"
   ]
 }
